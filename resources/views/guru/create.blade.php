@@ -1,93 +1,56 @@
 @extends('layout.app')
 
+@section('title', 'Tambah Guru')
+@section('crumb', 'Data Master · Guru · Tambah')
+
 @section('content')
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">
-                        <i class="bi bi-person-plus"></i> Form Tambah Guru
-                    </h4>
-                </div>
-                
-                <div class="card-body">
-                    <form method="POST" action="{{ route('guru.store') }}">
-                        @csrf
-                        
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">
-                                <i class="bi bi-qr-code"></i> NIP
-                            </label>
-                            <input type="text" 
-                                   name="nip" 
-                                   class="form-control @error('nip') is-invalid @enderror" 
-                                   value="{{ old('nip') }}"
-                                   placeholder="Masukkan NIP guru"
-                                   required>
-                            @error('nip')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+    <div class="mx-auto max-w-[600px]">
+        <a href="{{ route('guru.index') }}" class="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition hover:text-sea-700">
+            <x-icon name="arrow-left" class="h-3.5 w-3.5" /> Kembali ke data guru
+        </a>
 
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">
-                                <i class="bi bi-person"></i> Nama Guru
-                            </label>
-                            <input type="text" 
-                                   name="nama_guru" 
-                                   class="form-control @error('nama_guru') is-invalid @enderror" 
-                                   value="{{ old('nama_guru') }}"
-                                   placeholder="Masukkan nama lengkap guru"
-                                   required>
-                            @error('nama_guru')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+        <x-page-header title="Tambah guru" subtitle="Akun login guru dibuat bersamaan dengan profil guru." />
 
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">
-                                <i class="bi bi-envelope"></i> Email
-                            </label>
-                            <input type="email" 
-                                   name="email" 
-                                   class="form-control @error('email') is-invalid @enderror" 
-                                   value="{{ old('email') }}"
-                                   placeholder="contoh: guru@sekolah.com"
-                                   required>
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+        <x-flash />
 
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">
-                                <i class="bi bi-lock"></i> Password
-                            </label>
-                            <input type="password" 
-                                   name="password" 
-                                   class="form-control @error('password') is-invalid @enderror" 
-                                   placeholder="Minimal 6 karakter"
-                                   required>
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                            <small class="text-muted">Password minimal 6 karakter</small>
-                        </div>
+        <form action="{{ route('guru.store') }}" method="POST" class="card card-pad space-y-4">
+            @csrf
 
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-success">
-                                <i class="bi bi-save"></i> Simpan Guru
-                            </button>
-                            
-                            <a href="{{ route('guru.index') }}" class="btn btn-danger">
-                                <i class="bi bi-x-circle"></i> Batal
-                            </a>
-                        </div>
-                    </form>
-                </div>
+            <div>
+                <label class="label" for="nip">NIP</label>
+                <input id="nip" type="text" name="nip" value="{{ old('nip') }}"
+                       class="input @error('nip') input-error @enderror" placeholder="Nomor Induk Pegawai" required autofocus>
+                @error('nip') <span class="error-text">{{ $message }}</span> @enderror
             </div>
-        </div>
+
+            <div>
+                <label class="label" for="nama_guru">Nama guru</label>
+                <input id="nama_guru" type="text" name="nama_guru" value="{{ old('nama_guru') }}"
+                       class="input @error('nama_guru') input-error @enderror" placeholder="Nama lengkap dan gelar" required>
+                @error('nama_guru') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
+
+            <div>
+                <label class="label" for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}"
+                       class="input @error('email') input-error @enderror" placeholder="guru@sman23jkt.sch.id" required>
+                @error('email') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
+
+            <div>
+                <label class="label" for="password">Kata sandi</label>
+                <input id="password" type="password" name="password"
+                       class="input @error('password') input-error @enderror" placeholder="Minimal 6 karakter" required>
+                @error('password') <span class="error-text">{{ $message }}</span> @enderror
+                <span class="hint">Dipakai guru untuk masuk ke dashboard.</span>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-5">
+                <a href="{{ route('guru.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">
+                    <x-icon name="save" class="h-4 w-4" /> Simpan guru
+                </button>
+            </div>
+        </form>
     </div>
-</div>
 @endsection

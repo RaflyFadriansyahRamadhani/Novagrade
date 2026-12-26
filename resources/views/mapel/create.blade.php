@@ -1,43 +1,43 @@
 @extends('layout.app')
 
+@section('title', 'Tambah Mata Pelajaran')
+@section('crumb', 'Data Master · Mata Pelajaran · Tambah')
+
 @section('content')
+    <div class="mx-auto max-w-[560px]">
+        <a href="{{ route('mapel.index') }}" class="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition hover:text-sea-700">
+            <x-icon name="arrow-left" class="h-3.5 w-3.5" /> Kembali ke mata pelajaran
+        </a>
 
-<h2>Tambah Mata Pelajaran</h2>
+        <x-page-header title="Tambah mata pelajaran" subtitle="Kombinasi nama mapel dan jurusan harus unik." />
 
-<form action="{{ route('mapel.store') }}"
-      method="POST">
+        <x-flash />
 
-@csrf
+        <form action="{{ route('mapel.store') }}" method="POST" class="card card-pad space-y-4">
+            @csrf
 
-<div class="mb-3">
+            <div>
+                <label class="label" for="nama_mapel">Nama mata pelajaran</label>
+                <input id="nama_mapel" type="text" name="nama_mapel" value="{{ old('nama_mapel') }}"
+                       class="input @error('nama_mapel') input-error @enderror" placeholder="Contoh: Fisika" required autofocus>
+                @error('nama_mapel') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
 
-<label>Nama Mata Pelajaran</label>
+            <div>
+                <label class="label" for="jurusan">Jurusan</label>
+                <select id="jurusan" name="jurusan" class="select @error('jurusan') input-error @enderror" required>
+                    <option value="IPA" {{ old('jurusan') === 'IPA' ? 'selected' : '' }}>IPA</option>
+                    <option value="IPS" {{ old('jurusan') === 'IPS' ? 'selected' : '' }}>IPS</option>
+                </select>
+                @error('jurusan') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
 
-<input type="text"
-       name="nama_mapel"
-       class="form-control">
-
-</div>
-
-<div class="mb-3">
-
-<label>Jurusan</label>
-
-<select name="jurusan"
-        class="form-control">
-
-<option value="IPA">IPA</option>
-
-<option value="IPS">IPS</option>
-
-</select>
-
-</div>
-
-<button class="btn btn-primary">
-    Simpan
-</button>
-
-</form>
-
+            <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-5">
+                <a href="{{ route('mapel.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">
+                    <x-icon name="save" class="h-4 w-4" /> Simpan
+                </button>
+            </div>
+        </form>
+    </div>
 @endsection

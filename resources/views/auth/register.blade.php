@@ -1,63 +1,56 @@
 @extends('layout.auth')
 
+@section('title', 'Daftar Akun')
+
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            
-            <div class="text-center mb-4">
-                <h2 class="fw-bold text-success m-0">NOVAGRADE</h2>
-                <p class="text-muted small">Registrasi Akun Sistem Baru</p>
-            </div>
+    <h2 class="text-[26px] font-extrabold tracking-tight text-slate-900">Buat akun baru</h2>
+    <p class="mt-1.5 text-sm text-slate-500">Akun guru otomatis dibuatkan profil guru.</p>
 
-            <div class="card auth-card p-4">
-                <h4 class="fw-bold text-dark mb-3 text-center">Buat Akun Baru</h4>
-
-                @if ($errors->any())
-                    <div class="alert alert-danger py-2 small mb-3">
-                        <ul class="mb-0 ps-3">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="{{ route('register') }}" method="POST">
-                    @csrf
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Nama Lengkap</label>
-                        <input type="text" name="name" class="form-control" placeholder="Nama dan gelar..." value="{{ old('name') }}" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Alamat Email</label>
-                        <input type="email" name="email" class="form-control" placeholder="guru@gmail.com" value="{{ old('email') }}" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Kata Sandi (Min 6 Karakter)</label>
-                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Pilih Hak Akses (Role)</label>
-                        <select name="role" class="form-select" required>
-                            <option value="guru" {{ old('role') == 'guru' ? 'selected' : '' }}>👨‍🏫 Guru Pengampu</option>
-                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>🏢 Administrator</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-2">Register</button>
-                </form>
-
-                <div class="text-center mt-4 border-top pt-3">
-                    <small class="text-muted">Sudah punya akun resmi? <a href="{{ route('login') }}" class="text-decoration-none fw-bold">Login Disini</a></small>
-                </div>
-            </div>
-
-        </div>
+    <div class="mt-7">
+        <x-flash />
     </div>
-</div>
+
+    <form action="{{ route('register') }}" method="POST" class="space-y-4">
+        @csrf
+
+        <div>
+            <label class="label" for="name">Nama lengkap</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}"
+                   class="input @error('name') input-error @enderror"
+                   placeholder="Nama dan gelar" required>
+        </div>
+
+        <div>
+            <label class="label" for="email">Alamat email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}"
+                   class="input @error('email') input-error @enderror"
+                   placeholder="guru@sman23jkt.sch.id" required>
+        </div>
+
+        <div>
+            <label class="label" for="password">Kata sandi</label>
+            <input id="password" type="password" name="password"
+                   class="input @error('password') input-error @enderror"
+                   placeholder="Minimal 6 karakter" required>
+            <span class="hint">Minimal 6 karakter.</span>
+        </div>
+
+        <div>
+            <label class="label" for="role">Hak akses</label>
+            <select id="role" name="role" class="select @error('role') input-error @enderror" required>
+                <option value="guru" {{ old('role') === 'guru' ? 'selected' : '' }}>Guru pengampu</option>
+                <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full !py-3">
+            Daftar
+            <x-icon name="arrow-right" class="h-4 w-4" />
+        </button>
+    </form>
+
+    <div class="mt-7 rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-[13px] text-slate-500">
+        Sudah punya akun?
+        <a href="{{ route('login') }}" class="font-semibold text-sea-700 hover:underline">Masuk di sini</a>
+    </div>
 @endsection

@@ -1,70 +1,56 @@
 @extends('layout.app')
 
+@section('title', 'Buat Ploting')
+@section('crumb', 'Kurikulum · Ploting · Buat')
+
 @section('content')
-<div class="container" style="max-width: 600px;">
-    <div class="card shadow mt-4">
-        <div class="card-header bg-dark text-white">
-            <h4 class="mb-0">🔗 Ploting Kurikulum NovaGrade</h4>
-            <small class="text-muted">Atur Guru pengampu mata pelajaran berdasarkan kelas</small>
-        </div>
-        <div class="card-body">
+    <div class="mx-auto max-w-[600px]">
+        <a href="{{ route('kelas-mapel.index') }}" class="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition hover:text-sea-700">
+            <x-icon name="arrow-left" class="h-3.5 w-3.5" /> Kembali ke ploting
+        </a>
 
-            @if ($errors->any())
-                <div class="alert alert-danger py-2">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+        <x-page-header title="Buat ploting" subtitle="Tentukan kelas, mata pelajaran, lalu guru pengampu." />
 
-            <form action="{{ route('kelas-mapel.store') }}" method="POST">
-                @csrf
+        <x-flash />
 
-                <div class="mb-3">
-                    <label class="form-label fw-bold">1. Pilih Target Kelas</label>
-                    <select name="kelas_id" class="form-select" required>
-                        <option value="">-- Pilih Kelas --</option>
-                        @foreach($kelas as $k)
-                            <option value="{{ $k->id }}" {{ old('kelas_id') == $k->id ? 'selected' : '' }}>
-                                🏫 {{ $k->nama_kelas }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+        <form action="{{ route('kelas-mapel.store') }}" method="POST" class="card card-pad space-y-4">
+            @csrf
 
-                <div class="mb-3">
-                    <label class="form-label fw-bold">2. Pilih Mata Pelajaran</label>
-                    <select name="mapel_id" class="form-select" required>
-                        <option value="">-- Pilih Mata Pelajaran --</option>
-                        @foreach($mapels as $m)
-                            <option value="{{ $m->id }}" {{ old('mapel_id') == $m->id ? 'selected' : '' }}>
-                                📚 {{ $m->nama_mapel }} ({{ $m->jurusan }})
-                            </option>
+            @php
+                $langkah = [
+                    ['kelas_id', 'Target kelas', $kelas, fn ($k) => $k->nama_kelas, 'school', 'Pilih kelas'],
+                    ['mapel_id', 'Mata pelajaran', $mapels, fn ($m) => $m->nama_mapel . ' (' . $m->jurusan . ')', 'book', 'Pilih mata pelajaran'],
+                    ['guru_id', 'Guru pengajar', $gurus, fn ($g) => $g->nama_guru, 'teacher', 'Pilih guru'],
+                ];
+            @endphp
+
+            @foreach($langkah as $i => $row)
+                @php [$name, $judul, $options, $label, $icon, $placeholder] = $row; @endphp
+                <div>
+                    <label class="label flex items-center gap-2" for="{{ $name }}">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-md bg-sea-50 text-[11px] font-bold text-sea-700">{{ $i + 1 }}</span>
+                        {{ $judul }}
+                    </label>
+                    <select id="{{ $name }}" name="{{ $name }}" class="select @error($name) input-error @enderror" required>
+                        <option value="">-- {{ $placeholder }} --</option>
+                        @foreach($options as $opt)
+                            <option value="{{ $opt->id }}" {{ old($name) == $opt->id ? 'selected' : '' }}>{{ $label($opt) }}</option>
                         @endforeach
                     </select>
+                    @error($name) <span class="error-text">{{ $message }}</span> @enderror
                 </div>
+            @endforeach
 
-                <div class="mb-4">
-                    <label class="form-label fw-bold">3. Tentukan Guru Pengajar</label>
-                    <select name="guru_id" class="form-select" required>
-                        <option value="">-- Pilih Guru --</option>
-                        @foreach($gurus as $g)
-                            <option value="{{ $g->id }}" {{ old('guru_id') == $g->id ? 'selected' : '' }}>
-                                👨‍🏫 {{ $g->nama_guru }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+            <p class="rounded-xl bg-slate-50 px-3.5 py-3 text-[12px] leading-relaxed text-slate-500">
+                Satu kombinasi kelas dan mata pelajaran hanya boleh punya satu ploting. Data ganda akan ditolak sistem.
+            </p>
 
-                <div class="d-flex justify-content-between">
-                    <a href="{{ route('kelas-mapel.index') }}" class="btn btn-secondary">🔙 Kembali</a>
-                    <button type="submit" class="btn btn-dark">🔗 Hubungkan & Kunci Ploting</button>
-                </div>
-
-            </form>
-        </div>
+            <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-5">
+                <a href="{{ route('kelas-mapel.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">
+                    <x-icon name="link" class="h-4 w-4" /> Simpan ploting
+                </button>
+            </div>
+        </form>
     </div>
-</div>
 @endsection

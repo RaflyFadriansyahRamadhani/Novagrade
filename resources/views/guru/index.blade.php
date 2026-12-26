@@ -1,98 +1,82 @@
 @extends('layout.app')
 
+@section('title', 'Data Guru')
+@section('crumb', 'Data Master · Guru')
+
 @section('content')
-<div class="container-fluid py-3">
-
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 pb-3 border-bottom">
-        <div>
-            <h2 class="fw-bold text-dark m-0">👨‍🏫 Manajemen Data Master Guru</h2>
-            <p class="text-muted small m-0">Kelola informasi tenaga pendidik, nomor induk (NIP), dan hak akses login kurikulum SMAN 23 Jakarta</p>
-        </div>
-        <div class="mt-3 mt-md-0">
-            <a href="{{ route('guru.create') }}" class="btn btn-primary fw-semibold px-4 py-2 rounded-3 shadow-sm">
-                ➕ Tambahkan Guru Baru
+    <x-page-header title="Data guru" subtitle="Tenaga pendidik, NIP, dan akun login yang terhubung.">
+        <x-slot:actions>
+            <a href="{{ route('guru.create') }}" class="btn btn-primary">
+                <x-icon name="user-plus" class="h-4 w-4" /> Tambah guru
             </a>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
-    @if(session('success'))
-        <div class="alert alert-success border-0 shadow-sm d-flex align-items-center rounded-3 mb-4" role="alert">
-            <span class="fs-5 me-2">✅</span>
-            <div>{{ session('success') }}</div>
-        </div>
-    @endif
+    <x-flash />
 
-    @if(session('error'))
-        <div class="alert alert-danger border-0 shadow-sm d-flex align-items-center rounded-3 mb-4" role="alert">
-            <span class="fs-5 me-2">⚠️</span>
-            <div>{{ session('error') }}</div>
+    <div class="card overflow-hidden">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <div>
+                <h2 class="text-[15px] font-bold text-slate-900">Pengajar aktif</h2>
+                <p class="mt-0.5 text-[12px] text-slate-500">Data induk guru dan NIP.</p>
+            </div>
+            <span class="badge badge-sea">{{ count($guru) }} guru</span>
         </div>
-    @endif
 
-    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
-        <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold d-flex align-items-center">
-                <span class="me-2">📋</span> Daftar Pengajar Aktif
-            </h5>
-            <span class="badge bg-light text-dark px-3 py-2 rounded-pill font-monospace small fw-bold">
-                Total: {{ count($guru) }} Guru
-            </span>
-        </div>
-        
-        <div class="card-body p-0 bg-white">
-            <div class="table-responsive">
-                <table class="table table-striped table-hover mb-0 align-middle">
-                    <thead class="table-light text-uppercase font-monospace small text-muted border-bottom">
+        @if(count($guru) === 0)
+            <div class="empty">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                    <x-icon name="teacher" class="h-6 w-6" />
+                </span>
+                <div>
+                    <p class="text-[15px] font-bold text-slate-800">Belum ada guru</p>
+                    <p class="mt-1 text-[13px] text-slate-500">Tambahkan data pendidik untuk mulai menyusun ploting.</p>
+                </div>
+            </div>
+        @else
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
                         <tr>
-                            <th class="text-center ps-3" width="8%">No</th>
-                            <th width="25%">Nomor Induk Pegawai (NIP)</th>
-                            <th>Nama Lengkap Guru</th>
-                            <th class="text-center pe-4" width="20%">Opsi Pengelolaan</th>
+                            <th class="w-14 text-center">No</th>
+                            <th>NIP</th>
+                            <th>Nama guru</th>
+                            <th class="w-48 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="border-0">
-                        @forelse($guru as $g)
-                            <tr class="border-bottom border-light-subtle">
-                                <td class="text-center ps-3 font-monospace text-muted">{{ $loop->iteration }}</td>
-                                
+                    <tbody>
+                        @foreach($guru as $g)
+                            <tr>
+                                <td class="tnum text-center text-slate-400">{{ $loop->iteration }}</td>
+                                <td><span class="tnum rounded-lg bg-slate-50 px-2 py-1 text-[13px] font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">{{ $g->nip }}</span></td>
                                 <td>
-                                    <code class="text-dark bg-light px-2 py-1 rounded border font-monospace fw-bold">{{ $g->nip }}</code>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-sea-50 text-[12px] font-bold text-sea-700">
+                                            {{ strtoupper(substr($g->nama_guru, 0, 1)) }}
+                                        </span>
+                                        <span class="font-semibold text-slate-800">{{ $g->nama_guru }}</span>
+                                    </div>
                                 </td>
-                                
                                 <td>
-                                    <span class="fw-semibold text-dark fs-6">{{ $g->nama_guru }}</span>
-                                </td>
-                                
-                                <td class="text-center pe-4">
-                                    <div class="d-flex justify-content-center gap-2">
-                                        <a href="{{ route('guru.edit', $g->id) }}" class="btn btn-sm btn-warning px-3 py-1.5 rounded-2 shadow-sm fw-medium d-flex align-items-center">
-                                            📝 Edit
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href="{{ route('guru.edit', $g->id) }}" class="btn btn-secondary btn-sm">
+                                            <x-icon name="pencil" class="h-3.5 w-3.5" /> Edit
                                         </a>
-
-                                        <form action="{{ route('guru.destroy', $g->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data profil guru ini beserta seluruh relasi kurikulumnya, Sir?')">
+                                        <form action="{{ route('guru.destroy', $g->id) }}" method="POST"
+                                              onsubmit="return confirm('Hapus profil guru ini beserta relasi kurikulumnya?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger px-3 py-1.5 rounded-2 d-flex align-items-center">
-                                                🗑️ Hapus
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <x-icon name="trash" class="h-3.5 w-3.5" /> Hapus
                                             </button>
                                         </form>
                                     </div>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="text-center p-5 text-muted">
-                                    <div class="fs-1 mb-2">👤</div>
-                                    <h6 class="fw-bold text-dark m-0">Belum Ada Data Guru Terdaftar</h6>
-                                    <p class="small text-muted m-0">Silakan klik tombol di bagian kanan atas untuk menyuntikkan data pendidik baru.</p>
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>
-        </div>
+        @endif
     </div>
-
-</div>
 @endsection

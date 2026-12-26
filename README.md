@@ -25,7 +25,7 @@ Proyek ini dibuat untuk tugas sertifikasi BNSP (skema Application Development De
 
 - PHP >= 8.3, Laravel 13
 - SQLite (default, tanpa konfigurasi tambahan) atau MySQL
-- Bootstrap 5 lewat CDN, Blade template
+- Tailwind CSS + Blade template
 
 ## Cara menjalankan
 
@@ -46,7 +46,29 @@ php artisan serve
 
 Buka http://localhost:8000.
 
+Tidak perlu `npm install`: CSS Tailwind sudah dibuild dan ikut di repository.
+
 Kalau memakai MySQL, isi `DB_*` di `.env` dengan kredensial database kamu, lalu jalankan `php artisan migrate --seed` seperti biasa.
+
+## Tampilan
+
+Warna dan gaya diambil dari identitas SMAN 23 Jakarta (biru laut dan emas pada lambang sekolah), lalu dipakai dengan aturan:
+
+| Peran | Warna |
+| --- | --- |
+| Utama | Biru laut `sea-700 #003DA0` sampai navy `sea-900 #001A65` |
+| Dasar | Putih dan abu (`slate-50` s/d `slate-200`) |
+| Aksen | Emas `gold-400 #FFDE00`, hanya untuk penanda kecil |
+
+Semua token warna, font, dan bayangan ada di `tailwind.config.js`; komponen yang dipakai berulang (tombol, kartu, tabel, lencana, navigasi) ada di `resources/css/app.css` dalam `@layer components`.
+
+Kalau mengubah class Tailwind di Blade, build ulang CSS-nya:
+
+```bash
+npm install
+npm run css:build      # sekali jalan, hasilnya public/css/app.css
+npm run css:watch      # opsional, build otomatis saat file berubah
+```
 
 ## Akun demo (dari seeder)
 
@@ -91,5 +113,5 @@ Keduanya dihitung di `App\Models\Nilai` (attribute `nilai_akhir` dan `status`), 
 - Model memakai nama class PSR-4 (`Siswa`, `Nilai`, `KelasMapel`). File duplikat `siswa.php`, `nilai.php`, `kelas_mapel.php`, dan `guru_mapel.php` yang bentrok di filesystem case-sensitive sudah dihapus.
 - Constraint unik ditambahkan di `kelas_mapel (kelas_id, mapel_id)` dan `nilai (siswa_id, kelas_mapel_id)` supaya data ganda tidak bisa masuk walaupun lewat dua request bersamaan.
 - Kolom `nilai_akhir` dan `status` dihapus dari tabel `nilai` karena turunan dari kolom lain.
-- Scaffolding Vite/Tailwind dihapus karena tampilan memakai Bootstrap dari CDN; tidak perlu `npm install` atau `npm run build`.
+- Tampilan memakai Tailwind CSS dengan berkas CSS yang sudah dibuild dan ikut di-commit (`public/css/app.css`). Tidak perlu `npm install` atau `npm run build` untuk menjalankan aplikasi.
 - `.env` tidak ikut di-commit. Kalau kamu pernah memakai `APP_KEY` dari file `.env` lama, jalankan `php artisan key:generate` untuk membuat kunci baru.

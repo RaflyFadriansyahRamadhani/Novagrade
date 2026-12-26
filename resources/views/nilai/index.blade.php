@@ -1,153 +1,135 @@
 @extends('layout.app')
 
-@section('content')
-<div class="container-fluid py-3">
-    
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 pb-3 border-bottom">
-        <div>
-            <h2 class="fw-bold text-dark m-0">📝 Pengolahan & Validasi Nilai</h2>
-            <p class="text-muted small m-0">Kelola, verifikasi, dan publikasikan hasil belajar siswa SMAN 23 Jakarta</p>
-        </div>
-        <div class="mt-3 mt-md-0">
-            <a href="{{ route('nilai.create') }}" class="btn btn-primary fw-semibold px-4 py-2 rounded-3 shadow-sm">
-                ➕ Input Rekap Nilai Baru
-            </a>
-        </div>
-    </div>
+@section('title', 'Input & Validasi Nilai')
+@section('crumb', 'Akademik · Nilai')
 
-    @if(session('success'))
-        <div class="alert alert-success border-0 shadow-sm d-flex align-items-center rounded-3 mb-4" role="alert">
-            <span class="fs-5 me-2">✅</span>
-            <div>{{ session('success') }}</div>
-        </div>
-    @endif
-    
-    @if(session('error'))
-        <div class="alert alert-danger border-0 shadow-sm d-flex align-items-center rounded-3 mb-4" role="alert">
-            <span class="fs-5 me-2">⚠️</span>
-            <div>{{ session('error') }}</div>
-        </div>
-    @endif
+@section('content')
+    <x-page-header title="Input & validasi nilai" subtitle="Nilai yang sudah divalidasi langsung muncul di halaman cek nilai siswa.">
+        <x-slot:actions>
+            <a href="{{ route('nilai.create') }}" class="btn btn-primary">
+                <x-icon name="plus" class="h-4 w-4" /> Input nilai baru
+            </a>
+        </x-slot:actions>
+    </x-page-header>
+
+    <x-flash />
 
     @forelse($groupedNilais as $namaKelas => $mapels)
-        <div class="mb-5">
-            <div class="d-flex align-items-center mb-4">
-                <div class="bg-dark text-white fw-bold px-4 py-2 rounded-pill shadow-sm fs-5">
-                    🏫 Kelas: {{ $namaKelas }}
-                </div>
-                <div class="flex-grow-1 ms-3 border-top border-2 border-secondary-subtle opacity-50"></div>
+        <section class="mb-8">
+            <div class="mb-3 flex items-center gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-sea-900 px-3.5 py-1.5 text-[13px] font-bold text-white">
+                    <x-icon name="school" class="h-3.5 w-3.5 text-gold-400" />
+                    {{ $namaKelas }}
+                </span>
+                <span class="h-px flex-1 bg-slate-200"></span>
             </div>
-            
-            <div class="row row-cols-1 g-4">
+
+            <div class="space-y-4">
                 @foreach($mapels as $namaMapel => $listNilai)
-                    <div class="col">
-                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-2">
-                            
-                            <div class="card-header bg-secondary bg-gradient text-white py-3 px-4 d-flex justify-content-between align-items-center border-0">
-                                <h5 class="mb-0 fw-bold d-flex align-items-center">
-                                    <span class="me-2">📚</span> {{ $namaMapel }}
-                                </h5>
-                                <span class="badge bg-dark bg-opacity-50 px-3 py-2 rounded-pill font-monospace small">
-                                    {{ $listNilai->count() }} Data Nilai
+                    <div class="card overflow-hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sea-50 text-sea-700">
+                                    <x-icon name="book" class="h-4 w-4" />
                                 </span>
+                                <h3 class="text-[14px] font-bold text-slate-900">{{ $namaMapel }}</h3>
                             </div>
-
-                            <div class="card-body p-0 bg-white">
-                                <div class="table-responsive">
-                                    <table class="table table-hover mb-0 align-middle table-nowrap">
-                                        <thead class="table-light text-uppercase font-monospace small text-muted border-bottom">
-                                            <tr>
-                                                <th class="ps-4 py-3">Nama Lengkap Siswa</th>
-                                                <th class="text-center">Tugas (30%)</th>
-                                                <th class="text-center">UTS (30%)</th>
-                                                <th class="text-center">UAS (40%)</th>
-                                                <th class="text-center">Nilai Akhir</th>
-                                                <th class="text-center">Kelulusan</th>
-                                                <th class="text-center">Status Verifikasi</th>
-                                                <th class="text-center pe-4" width="18%">Opsi Tindakan</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="border-0">
-                                            @foreach($listNilai as $nilai)
-                                                <tr class="border-bottom border-light-subtle">
-                                                    <td class="ps-4 py-3">
-                                                        <span class="fw-semibold text-dark">{{ $nilai->siswa->nama_siswa ?? 'N/A' }}</span>
-                                                    </td>
-                                                    
-                                                    <td class="text-center font-monospace">{{ $nilai->nilai_tugas }}</td>
-                                                    <td class="text-center font-monospace">{{ $nilai->nilai_uts }}</td>
-                                                    <td class="text-center font-monospace">{{ $nilai->nilai_uas }}</td>
-                                                    
-                                                    <td class="text-center fw-bold text-primary font-monospace fs-6">{{ $nilai->nilai_akhir }}</td>
-                                                    
-                                                    <td class="text-center">
-                                                        @if($nilai->status === 'Lulus')
-                                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill small fw-bold">Lulus</span>
-                                                        @else
-                                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">Tidak Lulus</span>
-                                                        @endif
-                                                    </td>
-                                                    
-                                                    <td class="text-center">
-                                                        @if($nilai->is_validated)
-                                                            <span class="badge bg-light text-success border border-success-subtle px-2.5 py-1.5 rounded-3 small">
-                                                                🟢 Terverifikasi
-                                                            </span>
-                                                        @else
-                                                            <span class="badge bg-light text-warning border border-warning-subtle px-2.5 py-1.5 rounded-3 small">
-                                                                🟡 Pending
-                                                            </span>
-                                                        @endif
-                                                    </td>
-                                                    
-                                                    <td class="text-center pe-4">
-                                                        <div class="d-flex justify-content-center gap-1">
-                                                            
-                                                            @if(!$nilai->is_validated)
-                                                                @if(Auth::user()->role === 'guru')
-                                                                    <form action="{{ route('nilai.validasi', $nilai->id) }}" method="POST" class="d-inline">
-                                                                        @csrf
-                                                                        <button type="submit" class="btn btn-sm btn-success px-2.5 py-1 rounded-2 shadow-sm fw-medium">✅ Validasi</button>
-                                                                    </form>
-                                                                @endif
-
-                                                                @if(Auth::user()->role === 'admin')
-                                                                    <form action="{{ route('nilai.validasi', $nilai->id) }}" method="POST" class="d-inline">
-                                                                        @csrf
-                                                                        <button type="submit" class="btn btn-sm btn-outline-success px-2 py-1 rounded-2 fw-medium">✅ Validasi</button>
-                                                                    </form>
-                                                                @endif
-                                                            @endif
-
-                                                            @if(Auth::user()->role === 'admin')
-                                                                <form action="{{ route('nilai.destroy', $nilai->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data nilai ini?')">
-                                                                    @csrf
-                                                                    @method('DELETE')
-                                                                    <button type="submit" class="btn btn-sm btn-outline-danger px-2 py-1 rounded-2">🗑️ Hapus</button>
-                                                                </form>
-                                                            @endif
-
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
+                            <div class="flex items-center gap-2">
+                                <span class="badge badge-slate">{{ $listNilai->count() }} nilai</span>
+                                <span class="badge badge-lulus">{{ $listNilai->where('is_validated', true)->count() }} terverifikasi</span>
                             </div>
+                        </div>
 
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama siswa</th>
+                                        <th class="text-center">Tugas <span class="font-normal text-slate-400">30%</span></th>
+                                        <th class="text-center">UTS <span class="font-normal text-slate-400">30%</span></th>
+                                        <th class="text-center">UAS <span class="font-normal text-slate-400">40%</span></th>
+                                        <th class="text-center">Nilai akhir</th>
+                                        <th class="text-center">Kelulusan</th>
+                                        <th class="text-center">Verifikasi</th>
+                                        <th class="text-right">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($listNilai as $nilai)
+                                        <tr>
+                                            <td class="font-semibold text-slate-800">{{ $nilai->siswa->nama_siswa ?? 'N/A' }}</td>
+                                            <td class="tnum text-center text-slate-500">{{ $nilai->nilai_tugas }}</td>
+                                            <td class="tnum text-center text-slate-500">{{ $nilai->nilai_uts }}</td>
+                                            <td class="tnum text-center text-slate-500">{{ $nilai->nilai_uas }}</td>
+                                            <td class="text-center">
+                                                <span class="tnum text-[15px] font-extrabold {{ $nilai->status === 'Lulus' ? 'text-sea-700' : 'text-rose-600' }}">{{ $nilai->nilai_akhir }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                @if($nilai->status === 'Lulus')
+                                                    <span class="badge badge-lulus">Lulus</span>
+                                                @else
+                                                    <span class="badge badge-gagal">Tidak lulus</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if($nilai->is_validated)
+                                                    <span class="badge badge-lulus">
+                                                        <x-icon name="check-circle" class="h-3 w-3" /> Terverifikasi
+                                                    </span>
+                                                @else
+                                                    <span class="badge badge-pending">
+                                                        <x-icon name="exclamation" class="h-3 w-3" /> Pending
+                                                    </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="flex items-center justify-end gap-2">
+                                                    @if(! $nilai->is_validated)
+                                                        <form action="{{ route('nilai.validasi', $nilai->id) }}" method="POST">
+                                                            @csrf
+                                                            <button type="submit" class="btn btn-sm {{ Auth::user()->role === 'guru' ? 'btn-primary' : 'btn-secondary' }}">
+                                                                <x-icon name="check" class="h-3.5 w-3.5" /> Validasi
+                                                            </button>
+                                                        </form>
+                                                    @endif
+
+                                                    @if(Auth::user()->role === 'admin')
+                                                        <form action="{{ route('nilai.destroy', $nilai->id) }}" method="POST"
+                                                              onsubmit="return confirm('Hapus data nilai ini?')">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" title="Hapus nilai"
+                                                                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 text-rose-600 transition hover:border-rose-300 hover:bg-rose-50">
+                                                                <x-icon name="trash" class="h-4 w-4" />
+                                                                <span class="sr-only">Hapus nilai</span>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 @endforeach
             </div>
-        </div>
+        </section>
     @empty
-        <div class="card border-0 shadow-sm p-5 bg-white text-center rounded-4 text-muted my-5">
-            <div class="fs-1 mb-3">📂</div>
-            <h5 class="fw-bold text-dark">Tidak Ada Data Rekapitulasi</h5>
-            <p class="small text-muted mb-0">Belum ada data nilai siswa yang terdaftar atau ditugaskan kepada Anda semester ini, Sir.</p>
+        <div class="card">
+            <div class="empty">
+                <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                    <x-icon name="clipboard" class="h-7 w-7" />
+                </span>
+                <div>
+                    <p class="text-[16px] font-bold text-slate-800">Belum ada data nilai</p>
+                    <p class="mt-1 max-w-sm text-[13px] text-slate-500">Belum ada nilai yang terdaftar atau ditugaskan kepada Anda semester ini.</p>
+                </div>
+                <a href="{{ route('nilai.create') }}" class="btn btn-primary btn-sm">
+                    <x-icon name="plus" class="h-3.5 w-3.5" /> Input nilai
+                </a>
+            </div>
         </div>
     @endforelse
-
-</div>
 @endsection

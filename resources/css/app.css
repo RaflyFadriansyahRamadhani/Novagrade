@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   NovaGrade - lapisan komponen
+   Biru laut + putih + abu, aksen emas. Semua warna diambil dari
+   tailwind.config.js supaya satu sumber kebenaran.
+------------------------------------------------------------------ */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-slate-50 font-sans text-slate-700 antialiased;
+    }
+
+    /* Angka nilai harus rata kolom, bukan proporsional. */
+    .tnum {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
+    }
+
+    ::selection {
+        @apply bg-sea-200 text-sea-900;
+    }
+}
+
+@layer components {
+    /* ---------- Tombol ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+               transition duration-150 focus-visible:outline-none focus-visible:ring-2
+               focus-visible:ring-sea-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white
+               disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply bg-sea-700 text-white shadow-sm hover:bg-sea-800 active:bg-sea-900;
+    }
+
+    .btn-secondary {
+        @apply border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50;
+    }
+
+    .btn-ghost {
+        @apply text-slate-500 hover:bg-slate-100 hover:text-slate-800;
+    }
+
+    .btn-danger {
+        @apply border border-rose-200 bg-white text-rose-600 hover:border-rose-300 hover:bg-rose-50;
+    }
+
+    .btn-gold {
+        @apply bg-gold-400 text-sea-950 shadow-sm hover:bg-gold-300;
+    }
+
+    .btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    /* ---------- Kartu ---------- */
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    }
+
+    .card-pad {
+        @apply p-5 sm:p-6;
+    }
+
+    /* ---------- Form ---------- */
+    .label {
+        @apply mb-1.5 block text-[13px] font-semibold text-slate-700;
+    }
+
+    .hint {
+        @apply mt-1.5 block text-xs text-slate-500;
+    }
+
+    .input,
+    .select {
+        @apply block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800
+               placeholder:text-slate-400 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100;
+    }
+
+    .input-error {
+        @apply border-rose-300 focus:border-rose-400 focus:ring-rose-100;
+    }
+
+    .error-text {
+        @apply mt-1.5 block text-xs font-medium text-rose-600;
+    }
+
+    /* ---------- Tabel ---------- */
+    .table-wrap {
+        @apply -mx-px overflow-x-auto;
+    }
+
+    .data-table {
+        @apply w-full border-collapse text-sm;
+    }
+
+    .data-table thead th {
+        @apply whitespace-nowrap border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-left
+               text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500;
+    }
+
+    .data-table tbody td {
+        @apply border-b border-slate-100 px-4 py-3.5 align-middle text-slate-700;
+    }
+
+    .data-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .data-table tbody tr {
+        @apply transition-colors hover:bg-sea-50/50;
+    }
+
+    /* ---------- Lencana ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .badge-sea {
+        @apply bg-sea-50 text-sea-700 ring-1 ring-inset ring-sea-100;
+    }
+
+    .badge-slate {
+        @apply bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200;
+    }
+
+    .badge-lulus {
+        @apply bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-100;
+    }
+
+    .badge-gagal {
+        @apply bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-100;
+    }
+
+    .badge-pending {
+        @apply bg-gold-50 text-gold-700 ring-1 ring-inset ring-gold-200;
+    }
+
+    .badge-gold {
+        @apply bg-gold-400 text-sea-950;
+    }
+
+    /* ---------- Navigasi ---------- */
+    .nav-link {
+        @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium
+               text-sea-100/80 transition hover:bg-white/10 hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply bg-white/[0.12] text-white;
+    }
+
+    .nav-link-active::before {
+        content: '';
+        @apply absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold-400;
+    }
+
+    .nav-label {
+        @apply px-3 pb-2 pt-5 text-[10px] font-bold uppercase tracking-[0.14em] text-sea-200/50;
+    }
+
+    /* ---------- Lain-lain ---------- */
+    .eyebrow {
+        @apply text-[11px] font-bold uppercase tracking-[0.16em] text-sea-600;
+    }
+
+    .page-title {
+        @apply text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px];
+    }
+
+    .page-sub {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    .alert {
+        @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium;
+    }
+
+    .alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+
+    .alert-error {
+        @apply border-rose-200 bg-rose-50 text-rose-700;
+    }
+
+    .alert-warn {
+        @apply border-gold-200 bg-gold-50 text-gold-700;
+    }
+
+    .empty {
+        @apply flex flex-col items-center gap-3 px-6 py-14 text-center;
+    }
+
+    /* Latar bergradasi untuk halaman publik */
+    .public-canvas {
+        background:
+            radial-gradient(1100px 520px at 12% -10%, #DEE9FE 0%, rgba(222, 233, 254, 0) 60%),
+            radial-gradient(900px 460px at 92% 4%, #FFF7CC 0%, rgba(255, 247, 204, 0) 55%),
+            linear-gradient(180deg, #F8FAFF 0%, #F8FAFC 45%, #F1F5F9 100%);
+    }
+}

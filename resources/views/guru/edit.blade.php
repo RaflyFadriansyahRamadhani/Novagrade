@@ -1,62 +1,42 @@
-{{-- =========================================
-     NOVAGRADE - EDIT GURU
-
-     Fungsi:
-     Mengubah data guru
-
-========================================= --}}
-
 @extends('layout.app')
 
+@section('title', 'Edit Guru')
+@section('crumb', 'Data Master · Guru · Edit')
+
 @section('content')
+    <div class="mx-auto max-w-[600px]">
+        <a href="{{ route('guru.index') }}" class="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition hover:text-sea-700">
+            <x-icon name="arrow-left" class="h-3.5 w-3.5" /> Kembali ke data guru
+        </a>
 
-<h2>Edit Guru</h2>
+        <x-page-header title="Edit guru" subtitle="{{ $guru->nama_guru }}" />
 
-<form action="{{ route('guru.update',$guru->id) }}"
-      method="POST">
+        <x-flash />
 
-    @csrf
-    @method('PUT')
+        <form action="{{ route('guru.update', $guru->id) }}" method="POST" class="card card-pad space-y-4">
+            @csrf
+            @method('PUT')
 
-    <div class="mb-3">
+            <div>
+                <label class="label" for="nip">NIP</label>
+                <input id="nip" type="text" name="nip" value="{{ old('nip', $guru->nip) }}"
+                       class="input @error('nip') input-error @enderror" required autofocus>
+                @error('nip') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
 
-        <label>NIP</label>
+            <div>
+                <label class="label" for="nama_guru">Nama guru</label>
+                <input id="nama_guru" type="text" name="nama_guru" value="{{ old('nama_guru', $guru->nama_guru) }}"
+                       class="input @error('nama_guru') input-error @enderror" required>
+                @error('nama_guru') <span class="error-text">{{ $message }}</span> @enderror
+            </div>
 
-        <input
-            type="text"
-            name="nip"
-            value="{{ $guru->nip }}"
-            class="form-control"
-            required>
-
+            <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-5">
+                <a href="{{ route('guru.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">
+                    <x-icon name="save" class="h-4 w-4" /> Simpan perubahan
+                </button>
+            </div>
+        </form>
     </div>
-
-    <div class="mb-3">
-
-        <label>Nama Guru</label>
-
-        <input
-            type="text"
-            name="nama_guru"
-            value="{{ $guru->nama_guru }}"
-            class="form-control"
-            required>
-
-    </div>
-
-    <button class="btn btn-success">
-
-        Update
-
-    </button>
-
-    <a href="{{ route('guru.index') }}"
-       class="btn btn-secondary">
-
-        Kembali
-
-    </a>
-
-</form>
-
 @endsection

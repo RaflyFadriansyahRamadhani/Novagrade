@@ -1,0 +1,12 @@
+{
+    "name": "novagrade",
+    "private": true,
+    "description": "NovaGrade - Sistem Informasi Nilai Sekolah (Tailwind CSS)",
+    "scripts": {
+        "css:build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify",
+        "css:watch": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch"
+    },
+    "devDependencies": {
+        "tailwindcss": "^3.4.17"
+    }
+}

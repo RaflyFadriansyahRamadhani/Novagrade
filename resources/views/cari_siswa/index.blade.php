@@ -9,9 +9,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="public-canvas flex min-h-screen flex-col">
+<body class="public-canvas relative flex min-h-screen flex-col">
 
-<header class="mx-auto flex w-full max-w-[1080px] items-center justify-between px-5 py-6 sm:px-8">
+{{--
+    Foto gedung SMAN 23 Jakarta sebagai latar halaman cek nilai. Sumber: situs resmi
+    sekolah, sman23jkt.sch.id (berita "Pembiasaan Pagi Rutin Murid"). Fotonya dipotong
+    ke bagian fasad supaya tidak ada wajah murid yang ikut, lalu diturunkan opasitasnya
+    dan ditutup lapisan putih yang memudar ke bawah, jadi teks dan kartu tetap terbaca.
+--}}
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[68vh] max-h-[600px] overflow-hidden">
+    <img src="{{ asset('img/sekolah-sman23.jpg') }}" alt=""
+         class="h-full w-full scale-[1.03] object-cover object-[center_35%] opacity-[0.3] saturate-[0.85] blur-[1px]">
+    <div class="absolute inset-0 bg-gradient-to-b from-white/35 via-white/60 to-transparent"></div>
+</div>
+
+<header class="relative mx-auto flex w-full max-w-[1080px] items-center justify-between px-5 py-6 sm:px-8">
     <a href="{{ route('siswa.public.index') }}" class="flex items-center gap-3">
         <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sea-900 text-[15px] font-extrabold text-gold-400 shadow-sm">N</div>
         <div>
@@ -27,7 +39,7 @@
     </a>
 </header>
 
-<main class="mx-auto w-full max-w-[1080px] flex-1 px-5 pb-16 sm:px-8 {{ isset($siswa) ? '' : 'flex flex-col justify-center' }}">
+<main class="relative mx-auto w-full max-w-[1080px] flex-1 px-5 pb-16 sm:px-8 {{ isset($siswa) ? '' : 'flex flex-col justify-center' }}">
 
     {{-- ============ Pencarian ============ --}}
     <section class="text-center">
@@ -210,7 +222,7 @@
 
 </main>
 
-<footer class="border-t border-slate-200/70 bg-white/50 py-6 text-center">
+<footer class="relative border-t border-slate-200/70 bg-white/50 py-6 text-center">
     <p class="text-[11px] font-medium text-slate-400">
         NovaGrade · Sistem Informasi Nilai SMAN 23 Jakarta
     </p>
